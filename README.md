@@ -6,7 +6,7 @@
 
 A long-term, early-stage research project studying historical punctuation marks (`꠨`, `꠩`, `꠪`, `꠫`, `⁕`, `।`, `॥`) in **Syloti Nagri *Puthi* literature**, Unicode normalization, and low-resource Sylheti NLP.
 
-> **Notice to Visitors:** This is a **public documentation and Unicode reference repository** for an ongoing, early-stage research effort. **Working datasets, annotated manuscript corpora, and unpublished/in-progress research papers are intentionally kept private** outside this repository.
+> **Notice Please:** This is a **public documentation and Unicode reference repository** for an ongoing, research effort. **Working datasets, annotated manuscript corpora, and unpublished/in-progress research papers are intentionally kept private** outside this repository.
 
 ---
 

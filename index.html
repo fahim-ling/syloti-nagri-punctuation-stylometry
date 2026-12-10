@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="RtCUeAAz97RJqKwtfcLMQ8qQmFhyTLaxOjizZgShmLY" />
+  <title>Syloti Nagri Punctuation &amp; Stylometry | fahim-ling · SYLHEX Research</title>
+  <meta name="description" content="Long-term linguistic research on historical Syloti Nagri Puthi punctuation marks (U+A828–U+A82B, U+2055, U+0964, U+0965), Unicode normalization, and low-resource Sylheti NLP by fahim-ling." />
+  <meta name="keywords" content="Syloti Nagri, Sylheti NLP, Flower Punctuation, Puthi literature, Unicode normalization, Computational Stylometry, fahim-ling, SYLHEX Research" />
+  <meta name="author" content="fahim-ling" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Syloti Nagri Punctuation &amp; Stylometry | SYLHEX Research" />
+  <meta property="og:description" content="Public documentation and Unicode reference for an ongoing long-term research effort on historical Syloti Nagri punctuation marks and Sylheti NLP." />
+  <meta property="og:url" content="https://fahim-ling.github.io/syloti-nagri-punctuation-stylometry/" />
+
+  <link rel="canonical" href="https://fahim-ling.github.io/syloti-nagri-punctuation-stylometry/" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Syloti Nagri Punctuation and Stylometry",
+      "description": "Long-term research studying historical Syloti Nagri Puthi punctuation marks, Unicode normalization, and low-resource Sylheti NLP.",
+      "url": "https://fahim-ling.github.io/syloti-nagri-punctuation-stylometry/",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "author": {
+        "@type": "Person",
+        "name": "fahim-ling",
+        "identifier": "https://orcid.org/0009-0001-5383-1081",
+        "url": "https://fahim-ling.github.io",
+        "sameAs": [
+          "https://github.com/fahim-ling",
+          "https://huggingface.co/fahim-ling",
+          "https://orcid.org/0009-0001-5383-1081"
+        ]
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #051512;
+      --surface: #0a201b;
+      --surface-alt: #0e2a24;
+      --border: #174137;
+      --text: #e6f2ee;
+      --muted: #9bb8af;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.12);
+      --warn-bg: rgba(245, 158, 11, 0.08);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fcd34d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Syloti Nagri", "Noto Sans Bengali", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.15rem 3.5rem;
+    }
+
+    header {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .badges::-webkit-scrollbar {
+      display: none;
+    }
+
+    .badge {
+      display: inline-block;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .notice {
+      margin: 1.4rem 0;
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: 0.94rem;
+    }
+
+    .notice strong {
+      color: var(--warn-text);
+    }
+
+    section {
+      margin-top: 2rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 0.75rem;
+      color: #ffffff;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.65rem;
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+      color: var(--text);
+    }
+
+    ul {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.72rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .glyph {
+      font-size: 1.35rem;
+      text-align: center;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    code {
+      background: var(--surface-alt);
+      color: var(--accent);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+
+    pre {
+      margin: 0.75rem 0 0;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #d1fae5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 2.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badges">
+        <span class="badge">Long-Term Research</span>
+        <span class="badge">Sylheti NLP · Unicode</span>
+        <span class="badge">CC BY-NC 4.0</span>
+      </div>
+      <h1>Syloti Nagri Punctuation &amp; Stylometry</h1>
+      <p class="subtitle">
+        A long-term research initiative studying historical punctuation marks
+        (<code>꠨</code>, <code>꠩</code>, <code>꠪</code>, <code>꠫</code>, <code>⁕</code>, <code>।</code>, <code>॥</code>)
+        in Syloti Nagri <em>Puthi</em> literature, Unicode normalization, and low-resource Sylheti NLP.
+      </p>
+
+      <div class="notice">
+        <strong>Notice Please:</strong> This is a public documentation and Unicode reference page for an ongoing research effort.
+        <strong>Working datasets, annotated manuscript corpora, and unpublished or in-progress research papers are intentionally kept private</strong> outside this repository.
+      </div>
+    </header>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Why I Am Doing This Work</h2>
+      <p>
+        Sylheti is my mother tongue, and historical <strong>Syloti Nagri <em>Puthi</em> manuscripts</strong> hold the living memory, devotion, and poetic craft of generations before us. Inside these manuscripts, flower and poetry punctuation marks are not mere decorative ink—they carry the author's breath, pause, emotion, and rhythm.
+      </p>
+      <p>
+        Yet in conventional NLP pipelines, these marks are routinely stripped away as noise. Deleting them silently erases the voice and cultural soul of the original literature; at the same time, leaving them unstandardized inside parallel translation data makes computational alignment fragile. By carefully separating raw historical preservation from normalized evaluation baselines, we do not have to sacrifice heritage for technology—or precision for heritage.
+      </p>
+      <ul>
+        <li><strong>Understand and normalize</strong> how Syloti Nagri flower punctuation behaves in Unicode (<code>NFC</code>, <code>NFD</code>, <code>NFKC</code>, <code>NFKD</code>) so it is represented faithfully in modern software and NLP tools.</li>
+        <li><strong>Keep historic Nagri literature alive and readable</strong> in modern digital life, bringing these verses out of fragile, hard-to-read scans into accessible study.</li>
+        <li><strong>Honor and share a vital part of my mother tongue</strong> with the wider linguistics and computing community through patient, careful, and deeply respectful scholarship.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="inventory">
+      <h2 id="inventory">Target Punctuation Inventory (7 Marks)</h2>
+      <p>
+        Observed script and Unicode facts (<code>[Observed / Source-Backed]</code>) are kept strictly separate from working analytical hypotheses (<code>[Researcher Normalization / Working Hypothesis]</code>).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Glyph</th>
+              <th>Name</th>
+              <th>Code Point</th>
+              <th>Script / Historical Role</th>
+              <th>Normalization / Working Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="glyph">꠨</td>
+              <td>Syloti Nagri Poetry Mark-1</td>
+              <td><code>U+A828</code></td>
+              <td>Syloti Nagri block (<code>U+A800–U+A82F</code>) poetry/metrical mark</td>
+              <td>Normalizes toward <code>,</code> in standardized MT baselines</td>
+            </tr>
+            <tr>
+              <td class="glyph">꠩</td>
+              <td>Syloti Nagri Poetry Mark-2</td>
+              <td><code>U+A829</code></td>
+              <td>Syloti Nagri block (<code>U+A800–U+A82F</code>) poetry/metrical mark</td>
+              <td>Normalizes toward <code>,</code> or <code>;</code> in standardized MT baselines</td>
+            </tr>
+            <tr>
+              <td class="glyph">꠪</td>
+              <td>Syloti Nagri Poetry Mark-3</td>
+              <td><code>U+A82A</code></td>
+              <td>Syloti Nagri block (<code>U+A800–U+A82F</code>) poetry/metrical mark</td>
+              <td>Normalizes toward <code>।</code> in standardized MT baselines</td>
+            </tr>
+            <tr>
+              <td class="glyph">꠫</td>
+              <td>Syloti Nagri Poetry Mark-4</td>
+              <td><code>U+A82B</code></td>
+              <td>Syloti Nagri block (<code>U+A800–U+A82F</code>) poetry/metrical mark</td>
+              <td>Normalizes toward <code>।</code> in standardized MT baselines</td>
+            </tr>
+            <tr>
+              <td class="glyph">⁕</td>
+              <td>Flower Punctuation Mark (<em>Ful Dari</em>)</td>
+              <td><code>U+2055</code></td>
+              <td>General Punctuation block ornamental/section mark used in Puthi contexts</td>
+              <td>Normalizes toward <code>।</code> in standardized MT baselines</td>
+            </tr>
+            <tr>
+              <td class="glyph">।</td>
+              <td>Devanagari Danda (<em>Dari</em>)</td>
+              <td><code>U+0964</code></td>
+              <td>Standard Indic sentence/clause boundary mark</td>
+              <td>Main standardized sentence delimiter in normalized NLP text</td>
+            </tr>
+            <tr>
+              <td class="glyph">॥</td>
+              <td>Devanagari Double Danda (<em>Danda Beri</em>)</td>
+              <td><code>U+0965</code></td>
+              <td>Standard Indic verse/stanza/section boundary mark</td>
+              <td>Major boundary or stanza closure marker</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="boundaries">
+      <h2 id="boundaries">Repository Boundaries &amp; Data Hygiene</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Public (This Repository)</h3>
+          <p>
+            Open 7-mark Unicode specification (<code>U+A800–U+A82F</code>, <code>U+2055</code>, <code>U+0964</code>, <code>U+0965</code>), project scope, and non-destructive normalization guidelines.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Private (External Storage)</h3>
+          <p>
+            Annotated Puthi corpora, working TSV datasets, draft or unpublished research papers, and private vault backups are intentionally kept private during curation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="roadmap">
+      <h2 id="roadmap">Research Status &amp; Roadmap</h2>
+      <ul>
+        <li><strong>Phase 1 — Foundation <em>(Current)</em>:</strong> Building the 7-mark Unicode reference table, setting up non-destructive punctuation guards, and organizing tools inside <a href="https://sylhex-research.ai.studio" target="_blank" rel="noopener noreferrer">SYLHEX Research</a>.</li>
+        <li><strong>Phase 2 — Long-Term Curation <em>(Ongoing)</em>:</strong> Slowly reading and indexing Puthi lines, noting spacing and prosodic patterns, and checking consistency over time.</li>
+        <li><strong>Phase 3 — Open Documentation <em>(Future)</em>:</strong> Sharing curated public benchmarks, formal findings, and Unicode/orthography notes once enough verified data is gathered.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="citation">
+      <h2 id="citation">Researcher &amp; Citation</h2>
+      <p>
+        <strong>Lead Researcher:</strong> <code>fahim-ling</code> ·
+        <a href="https://orcid.org/0009-0001-5383-1081" target="_blank" rel="noopener noreferrer">ORCID</a> ·
+        <a href="https://fahim-ling.github.io" target="_blank" rel="noopener noreferrer">Portfolio</a> ·
+        <a href="https://github.com/fahim-ling" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://huggingface.co/fahim-ling" target="_blank" rel="noopener noreferrer">Hugging Face</a> ·
+        <a href="https://sylhex-research.ai.studio" target="_blank" rel="noopener noreferrer">SYLHEX Research</a>
+      </p>
+      <pre><code>@misc{fahimling_syloti_nagri_punctuation,
+  author       = {fahim-ling},
+  title        = {Syloti Nagri Punctuation and Stylometry: Unicode Reference and Initial Framework},
+  year         = {2026},
+  howpublished = {\url{https://github.com/fahim-ling/syloti-nagri-punctuation-stylometry}},
+  note         = {Ongoing long-term research under SYLHEX Research}
+}</code></pre>
+    </section>
+
+    <footer>
+      <p>
+        Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</a> · <code>fahim-ling / SYLHEX Research</code>.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

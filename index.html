@@ -4,39 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="RtCUeAAz97RJqKwtfcLMQ8qQmFhyTLaxOjizZgShmLY" />
-  <title>Syloti Nagri Punctuation &amp; Stylometry | fahim-ling · SYLHEX Research</title>
-  <meta name="description" content="Long-term linguistic research on historical Syloti Nagri Puthi punctuation marks (U+A828–U+A82B, U+2055, U+0964, U+0965), Unicode normalization, and low-resource Sylheti NLP by fahim-ling." />
-  <meta name="keywords" content="Syloti Nagri, Sylheti NLP, Flower Punctuation, Puthi literature, Unicode normalization, Computational Stylometry, fahim-ling, SYLHEX Research" />
+  <title>Syloti Nagri Punctuation &amp; Stylometry | Unicode &amp; Puthi Reference · SYLHEX Research</title>
+  <meta name="description" content="Public Unicode and stylometric reference for seven historical Syloti Nagri Puthi punctuation marks (U+A828–U+A82B, U+2055, U+0964, U+0965), prosodic segmentation, and Sylheti NLP by Fahim Ahmed (fahim-ling)." />
+  <meta name="keywords" content="Syloti Nagri, Sylheti NLP, Flower Punctuation, Ful Dari, Puthi literature, Unicode normalization, Syloti Nagri Poetry Mark, Stylometry, fahim-ling, SYLHEX Research" />
   <meta name="author" content="fahim-ling" />
   <meta name="robots" content="index, follow" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Syloti Nagri Punctuation &amp; Stylometry | SYLHEX Research" />
-  <meta property="og:description" content="Public documentation and Unicode reference for an ongoing long-term research effort on historical Syloti Nagri punctuation marks and Sylheti NLP." />
+  <meta property="og:description" content="Unicode specification, prosodic roles, and non-destructive normalization baselines for historical Syloti Nagri punctuation marks in Puthi manuscripts." />
   <meta property="og:url" content="https://fahim-ling.github.io/syloti-nagri-punctuation-stylometry/" />
 
   <link rel="canonical" href="https://fahim-ling.github.io/syloti-nagri-punctuation-stylometry/" />
 
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CreativeWork",
-      "name": "Syloti Nagri Punctuation and Stylometry",
-      "description": "Long-term research studying historical Syloti Nagri Puthi punctuation marks, Unicode normalization, and low-resource Sylheti NLP.",
-      "url": "https://fahim-ling.github.io/syloti-nagri-punctuation-stylometry/",
-      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "author": {
-        "@type": "Person",
-        "name": "fahim-ling",
-        "identifier": "https://orcid.org/0009-0001-5383-1081",
-        "url": "https://fahim-ling.github.io",
-        "sameAs": [
-          "https://github.com/fahim-ling",
-          "https://huggingface.co/fahim-ling",
-          "https://orcid.org/0009-0001-5383-1081"
-        ]
-      }
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Syloti Nagri Punctuation and Stylometry",
+    "description": "Public Unicode and linguistic reference studying historical Syloti Nagri Puthi punctuation marks (U+A828–U+A82B, U+2055, U+0964, U+0965), prosodic segmentation, and low-resource Sylheti NLP.",
+    "url": "https://fahim-ling.github.io/syloti-nagri-punctuation-stylometry/",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "author": {
+      "@type": "Person",
+      "name": "fahim-ling",
+      "identifier": "https://orcid.org/0009-0001-5383-1081",
+      "url": "https://fahim-ling.github.io",
+      "sameAs": [
+        "https://github.com/fahim-ling",
+        "https://huggingface.co/fahim-ling",
+        "https://orcid.org/0009-0001-5383-1081"
+      ]
     }
+  }
   </script>
 
   <style>
@@ -61,7 +61,7 @@
       padding: 0;
       background: radial-gradient(circle at top center, #08231d 0%, var(--bg) 55%);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Syloti Nagri", "Noto Sans Bengali", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Syloti Nagri", "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
       line-height: 1.68;
       -webkit-font-smoothing: antialiased;
     }
@@ -286,29 +286,29 @@
       </div>
       <h1>Syloti Nagri Punctuation &amp; Stylometry</h1>
       <p class="subtitle">
-        A long-term research initiative studying historical punctuation marks
+        A long-term linguistic study of historical punctuation marks
         (<code>꠨</code>, <code>꠩</code>, <code>꠪</code>, <code>꠫</code>, <code>⁕</code>, <code>।</code>, <code>॥</code>)
-        in Syloti Nagri <em>Puthi</em> literature, Unicode normalization, and low-resource Sylheti NLP.
+        in Syloti Nagri <em>Puthi</em> literature, examining prosodic segmentation, Unicode normalization, and low-resource Sylheti NLP.
       </p>
 
       <div class="notice">
-        <strong>Notice Please:</strong> This is a public documentation and Unicode reference page for an ongoing research effort.
-        <strong>Working datasets, annotated manuscript corpora, and unpublished or in-progress research papers are intentionally kept private</strong> outside this repository.
+        <strong>Please Note:</strong> This page hosts the public documentation and Unicode reference for an ongoing research program.
+        <strong>Working datasets, annotated manuscript corpora, and unpublished or in-progress papers are intentionally kept private</strong> outside this repository.
       </div>
     </header>
 
     <section aria-labelledby="why">
-      <h2 id="why">Why I Am Doing This Work</h2>
+      <h2 id="why">Background &amp; Motivation</h2>
       <p>
-        Sylheti is my mother tongue, and historical <strong>Syloti Nagri <em>Puthi</em> manuscripts</strong> hold the living memory, devotion, and poetic craft of generations before us. Inside these manuscripts, flower and poetry punctuation marks are not mere decorative ink—they carry the author's breath, pause, emotion, and rhythm.
+        As a native Sylheti speaker and linguistics student, working with historical <strong>Syloti Nagri <em>Puthi</em> manuscripts</strong> means engaging with a rich oral-literary tradition. In these texts, flower and poetry punctuation marks are not mere visual ornaments—they mark metrical pauses, stanza closures, and shifts in thought or tone across recited verse.
       </p>
       <p>
-        Yet in conventional NLP pipelines, these marks are routinely stripped away as noise. Deleting them silently erases the voice and cultural soul of the original literature; at the same time, leaving them unstandardized inside parallel translation data makes computational alignment fragile. By carefully separating raw historical preservation from normalized evaluation baselines, we do not have to sacrifice heritage for technology—or precision for heritage.
+        In most contemporary NLP workflows, however, non-standard script punctuation is treated as noise and removed during cleaning. Stripping these marks discards valuable prosodic and discourse cues, whereas mixing unnormalized historical symbols into parallel translation corpora introduces alignment noise. By isolating raw manuscript transcriptions from normalized evaluation baselines, both historical scholarship and clean computational modeling remain intact.
       </p>
       <ul>
-        <li><strong>Understand and normalize</strong> how Syloti Nagri flower punctuation behaves in Unicode (<code>NFC</code>, <code>NFD</code>, <code>NFKC</code>, <code>NFKD</code>) so it is represented faithfully in modern software and NLP tools.</li>
-        <li><strong>Keep historic Nagri literature alive and readable</strong> in modern digital life, bringing these verses out of fragile, hard-to-read scans into accessible study.</li>
-        <li><strong>Honor and share a vital part of my mother tongue</strong> with the wider linguistics and computing community through patient, careful, and deeply respectful scholarship.</li>
+        <li><strong>Track Unicode behavior</strong> across normalization forms (<code>NFC</code>, <code>NFD</code>, <code>NFKC</code>, <code>NFKD</code>) so Syloti Nagri punctuation renders and tokenizes consistently in modern software.</li>
+        <li><strong>Improve digital readability</strong> for historic Nagri <em>Puthi</em> literature, moving beyond hard-to-parse manuscript scans toward structured, searchable text.</li>
+        <li><strong>Document Sylheti orthographic heritage</strong> for linguists and language technologists through careful, evidence-based curation.</li>
       </ul>
     </section>
 
@@ -333,35 +333,35 @@
               <td class="glyph">꠨</td>
               <td>Syloti Nagri Poetry Mark-1</td>
               <td><code>U+A828</code></td>
-              <td>Syloti Nagri block (<code>U+A800–U+A82F</code>) poetry/metrical mark</td>
+              <td>Poetry/metrical mark in the Syloti Nagri block (<code>U+A800–U+A82F</code>)</td>
               <td>Normalizes toward <code>,</code> in standardized MT baselines</td>
             </tr>
             <tr>
               <td class="glyph">꠩</td>
               <td>Syloti Nagri Poetry Mark-2</td>
               <td><code>U+A829</code></td>
-              <td>Syloti Nagri block (<code>U+A800–U+A82F</code>) poetry/metrical mark</td>
+              <td>Poetry/metrical mark in the Syloti Nagri block (<code>U+A800–U+A82F</code>)</td>
               <td>Normalizes toward <code>,</code> or <code>;</code> in standardized MT baselines</td>
             </tr>
             <tr>
               <td class="glyph">꠪</td>
               <td>Syloti Nagri Poetry Mark-3</td>
               <td><code>U+A82A</code></td>
-              <td>Syloti Nagri block (<code>U+A800–U+A82F</code>) poetry/metrical mark</td>
+              <td>Poetry/metrical mark in the Syloti Nagri block (<code>U+A800–U+A82F</code>)</td>
               <td>Normalizes toward <code>।</code> in standardized MT baselines</td>
             </tr>
             <tr>
               <td class="glyph">꠫</td>
               <td>Syloti Nagri Poetry Mark-4</td>
               <td><code>U+A82B</code></td>
-              <td>Syloti Nagri block (<code>U+A800–U+A82F</code>) poetry/metrical mark</td>
+              <td>Poetry/metrical mark in the Syloti Nagri block (<code>U+A800–U+A82F</code>)</td>
               <td>Normalizes toward <code>।</code> in standardized MT baselines</td>
             </tr>
             <tr>
               <td class="glyph">⁕</td>
               <td>Flower Punctuation Mark (<em>Ful Dari</em>)</td>
               <td><code>U+2055</code></td>
-              <td>General Punctuation block ornamental/section mark used in Puthi contexts</td>
+              <td>General Punctuation block ornamental/section mark used in <em>Puthi</em> contexts</td>
               <td>Normalizes toward <code>।</code> in standardized MT baselines</td>
             </tr>
             <tr>
@@ -389,13 +389,13 @@
         <div class="card">
           <h3>Public (This Repository)</h3>
           <p>
-            Open 7-mark Unicode specification (<code>U+A800–U+A82F</code>, <code>U+2055</code>, <code>U+0964</code>, <code>U+0965</code>), project scope, and non-destructive normalization guidelines.
+            Open 7-mark Unicode specification (<code>U+A828–U+A82B</code>, <code>U+2055</code>, <code>U+0964</code>, <code>U+0965</code>), project scope, and non-destructive normalization guidelines.
           </p>
         </div>
         <div class="card">
           <h3>Private (External Storage)</h3>
           <p>
-            Annotated Puthi corpora, working TSV datasets, draft or unpublished research papers, and private vault backups are intentionally kept private during curation.
+            Annotated <em>Puthi</em> corpora, working TSV datasets, draft or unpublished research papers, and private vault backups are intentionally kept private during curation.
           </p>
         </div>
       </div>
@@ -404,9 +404,9 @@
     <section aria-labelledby="roadmap">
       <h2 id="roadmap">Research Status &amp; Roadmap</h2>
       <ul>
-        <li><strong>Phase 1 — Foundation <em>(Current)</em>:</strong> Building the 7-mark Unicode reference table, setting up non-destructive punctuation guards, and organizing tools inside <a href="https://sylhex-research.ai.studio" target="_blank" rel="noopener noreferrer">SYLHEX Research</a>.</li>
-        <li><strong>Phase 2 — Long-Term Curation <em>(Ongoing)</em>:</strong> Slowly reading and indexing Puthi lines, noting spacing and prosodic patterns, and checking consistency over time.</li>
-        <li><strong>Phase 3 — Open Documentation <em>(Future)</em>:</strong> Sharing curated public benchmarks, formal findings, and Unicode/orthography notes once enough verified data is gathered.</li>
+        <li><strong>Phase 1 – Foundation <em>(Current)</em>:</strong> Establishing the 7-mark Unicode reference inventory, building non-destructive punctuation guards, and organizing research workflows inside <a href="https://sylhex-research.ai.studio" target="_blank" rel="noopener noreferrer">SYLHEX Research</a>.</li>
+        <li><strong>Phase 2 – Long-Term Curation <em>(Ongoing)</em>:</strong> Incrementally reading and indexing <em>Puthi</em> lines, documenting spacing and prosodic patterns, and verifying consistency across sources.</li>
+        <li><strong>Phase 3 – Open Documentation <em>(Future)</em>:</strong> Publishing curated public benchmark subsets, formal findings, and Unicode/orthography notes once sufficient verified material is ready.</li>
       </ul>
     </section>
 

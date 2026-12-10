@@ -1,31 +1,28 @@
 # Syloti Nagri Punctuation & Stylometry
 
-[](#research-status--roadmap)
-[](#target-punctuation-inventory-7-marks)
-[License: CC BY-NC 4.0](https://www.google.com/search?q=https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby-nc%2F4.0%2F)
+[](#research-status--roadmap) [](#target-punctuation-inventory-7-marks) [License: CC BY-NC 4.0](https://www.google.com/search?q=https%3A%2F%2Fcreativecommons.org%2Flicenses%2Fby-nc%2F4.0%2F)
 
-A long-term, early-stage research project studying historical punctuation marks (`꠨`, `꠩`, `꠪`, `꠫`, `⁕`, `।`, `॥`) in **Syloti Nagri *Puthi* literature**, Unicode normalization, and low-resource Sylheti NLP.
+**An ongoing linguistic study of historical punctuation marks (`꠨`, `꠩`, `꠪`, `꠫`, `⁕`, `।`, `॥`) in Syloti Nagri *Puthi* literature, Unicode behavior, and low-resource Sylheti NLP.**
 
-> **Notice Please:** This is a **public documentation and Unicode reference repository** for an ongoing, research effort. **Working datasets, annotated manuscript corpora, and unpublished/in-progress research papers are intentionally kept private** outside this repository.
+> **Notice Please:** This repository provides public documentation and Unicode reference notes for an active, long-term research project. **Working datasets, annotated manuscript corpora, and unpublished or in-progress papers are kept private** outside this repository.
 
 ---
 
 ## Why I Am Doing This Work
 
-Sylheti is my mother tongue, and historical **Syloti Nagri *Puthi* manuscripts** carry a remarkable literary tradition. Inside those manuscripts, poets and scribes used special flower and poetry punctuation marks to guide rhythm, pauses, and emotion.
+Sylheti is my mother tongue, and older **Syloti Nagri *Puthi* manuscripts** carry the lived voice, devotion, and literary craft of generations before us. In those pages, flower and poetry punctuation marks are not just decoration—they show where a poet paused, breathed, and shifted emotion.
 
-In most modern NLP pipelines, these marks are treated as noise and simply deleted. When that happens, we lose the voice and structure of the original literature; on the other hand, leaving unnormalized marks inside parallel translation data creates inconsistencies.
+In most modern NLP tools, however, these marks are treated as noise and removed automatically. Stripping them out takes away the rhythm and feeling of the original writing, yet mixing unnormalized marks directly into parallel translation data causes inconsistencies. Keeping raw historical preservation separate from normalized evaluation text lets us respect both cultural heritage and clean engineering.
 
-I started this long-term research to bridge that gap:
-- **Understand and normalize** how Syloti Nagri flower punctuation behaves in Unicode (`NFC`, `NFD`, `NFKC`, `NFKD`) so it works reliably in modern software and NLP tools.
-- **Keep historic Nagri literature readable and relevant** in modern digital life, rather than letting it stay locked away in hard-to-read scans.
-- **Share a meaningful side of my mother tongue** with the wider linguistics and computing community through careful, reproducible documentation.
+- **Study and normalize** how Syloti Nagri flower punctuation behaves across Unicode forms (`NFC`, `NFD`, `NFKC`, `NFKD`) so modern software handles them reliably.
+- **Bring historic Nagri literature closer to modern digital reading**, rather than leaving it trapped inside hard-to-read manuscript scans.
+- **Document and share a meaningful part of my mother tongue** with linguists and developers through patient, careful study.
 
 ---
 
 ## Target Punctuation Inventory (7 Marks)
 
-Observed script and Unicode facts (`[Observed / Source-Backed]`) are kept strictly separate from working analytical hypotheses (`[Researcher Normalization / Working Hypothesis]`).
+Observed script and Unicode facts (`[Observed / Source-Backed]`) are kept clearly separate from working analytical notes (`[Researcher Normalization / Working Hypothesis]`).
 
 | Glyph | Name | Code Point | Script / Historical Role (`[Observed / Source-Backed]`) | Normalization / Working Note (`[Researcher Normalization / Working Hypothesis]`) |
 | :---: | :--- | :--- | :--- | :--- |
@@ -44,7 +41,7 @@ Observed script and Unicode facts (`[Observed / Source-Backed]`) are kept strict
 | Scope | Status | What Lives Here |
 | :--- | :--- | :--- |
 | **Public (This Repo)** | Open Reference | 7-mark Unicode specification (`U+A800–U+A82F`, `U+2055`, `U+0964`, `U+0965`), project scope, and non-destructive guidelines |
-| **Private (External)** | Intentionally Private | Annotated Puthi corpora, working TSV datasets, draft/unpublished research papers, and vault backups |
+| **Private (External)** | Intentionally Private | Annotated Puthi corpora, working TSV datasets, draft/unpublished research papers, and private vault backups |
 
 To keep long-term curation clean from day one:
 - **Non-Destructive Normalization:** Experimental punctuation mappings never alter locked parallel translation baselines (`sylheti_nagri_raw` is preserved alongside `sylheti_nagri_norm`).
@@ -54,11 +51,11 @@ To keep long-term curation clean from day one:
 
 ## Research Status & Roadmap
 
-This is a multi-year project currently in its **initial phase**:
+This is a multi-year effort currently in **Phase 1**:
 
-- **Phase 1 — Foundation *(Current)*:** Building the 7-mark Unicode reference table, setting up non-destructive punctuation guards, and organizing tools inside [SYLHEX Research](https://sylhex-research.ai.studio).
-- **Phase 2 — Long-Term Curation *(Ongoing)*:** Slowly reading and indexing Puthi lines, noting spacing and prosodic patterns, and checking consistency over time.
-- **Phase 3 — Open Documentation *(Future)*:** Sharing curated public benchmarks, formal findings, and Unicode/orthography notes once enough verified data is gathered.
+- **Phase 1 — Foundation *(Current)*:** Organizing the 7-mark Unicode reference table, building non-destructive punctuation guards, and setting up workflows inside [SYLHEX Research](https://sylhex-research.ai.studio).
+- **Phase 2 — Long-Term Curation *(Ongoing)*:** Reading and indexing Puthi lines gradually, recording spacing and prosodic patterns, and verifying consistency over time.
+- **Phase 3 — Open Documentation *(Future)*:** Publishing curated public benchmark subsets, formal findings, and Unicode notes once enough verified material is ready.
 
 ---
 
@@ -74,7 +71,8 @@ git status
 
 ## Researcher & Links
 
-- **Researcher:** `fahim-ling` ([ORCID: 0009-0001-5383-1081](https://www.google.com/search?q=https%3A%2F%2Forcid.org%2F0009-0001-5383-1081))
+- **Lead Researcher:** `fahim-ling` ([ORCID: 0009-0001-5383-1081](https://www.google.com/search?q=https%3A%2F%2Forcid.org%2F0009-0001-5383-1081))
+- **Project Page:** [fahim-ling.github.io/syloti-nagri-punctuation-stylometry](https://www.google.com/search?q=https%3A%2F%2Ffahim-ling.github.io%2Fsyloti-nagri-punctuation-stylometry%2F)
 - **Workbench:** [SYLHEX Research (`sylhex-research.ai.studio`)](https://sylhex-research.ai.studio)
 - **Portfolio:** [fahim-ling.github.io](https://www.google.com/search?q=https%3A%2F%2Ffahim-ling.github.io)
 - **GitHub:** [github.com/fahim-ling](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Ffahim-ling) · **Hugging Face:** [huggingface.co/fahim-ling](https://www.google.com/search?q=https%3A%2F%2Fhuggingface.co%2Ffahim-ling)
@@ -87,7 +85,7 @@ git status
   title        = {Syloti Nagri Punctuation and Stylometry: Unicode Reference and Initial Framework},
   year         = {2026},
   howpublished = {\url{https://github.com/fahim-ling/syloti-nagri-punctuation-stylometry}},
-  note         = {Early-stage ongoing research under SYLHEX Research}
+  note         = {Ongoing long-term research under SYLHEX Research}
 }
 ```
 
